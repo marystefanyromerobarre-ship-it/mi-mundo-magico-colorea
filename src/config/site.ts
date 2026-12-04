@@ -7,6 +7,12 @@
  * Afiliados: si el visitante llega con ?checkout=<hotlink de afiliado> se usa ese enlace;
  * los parámetros de seguimiento (utm_*, src, sck, xcod, aff...) se conservan y se añaden al checkout.
  */
+import coverPostres from "@/assets/cover_postres.jpg.asset.json";
+import coverGansitos from "@/assets/cover_gansitos.jpg.asset.json";
+import coverOtono from "@/assets/cover_otono.jpg.asset.json";
+import coverAjolotes from "@/assets/cover_ajolotes.jpg.asset.json";
+import coverDinosaurios from "@/assets/cover_dinosaurios.jpg.asset.json";
+
 export const PRODUCT_NAME = "Mi Mundo Mágico para Colorear";
 export const REGULAR_PRICE = "14.90";
 export const LAUNCH_PRICE = "9.90";
@@ -15,11 +21,11 @@ export const HOTMART_CHECKOUT_URL = "https://checkout.hotmart.com/REEMPLAZAR_CON
 
 /** URLs de portadas reales (deja "" para mostrar la portada provisional dibujada). */
 export const PRODUCT_COVER_IMAGES: Record<string, string> = {
-  postres: "",
-  gansitos: "",
-  otono: "",
-  ajolotes: "",
-  dinosaurios: "",
+  postres: coverPostres.url,
+  gansitos: coverGansitos.url,
+  otono: coverOtono.url,
+  ajolotes: coverAjolotes.url,
+  dinosaurios: coverDinosaurios.url,
 };
 /** Páginas interiores reales para la galería. Vacío = solo se muestran portadas. */
 export const INTERIOR_IMAGES: { src: string; alt: string }[] = [];
