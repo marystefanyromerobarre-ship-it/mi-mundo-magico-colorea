@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All editable business values (prices, Hotmart URL, covers, bonuses, legal links, analytics IDs) live in src/config/site.ts; why: one place for the owner to edit.
+- Every buy button uses BuyButton -> goToCheckout in src/lib/checkout.ts; why: keeps tracking params and affiliate hotlinks (?checkout=) intact.
+- Analytics scripts load only after cookie consent and only when an ID is set; why: privacy compliance.
