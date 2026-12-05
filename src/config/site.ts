@@ -15,6 +15,9 @@ import coverDinosaurios from "@/assets/cover_dinosaurios.jpg.asset.json";
 import comboPequemundos from "@/assets/combo_pequemundos.png.asset.json";
 import comboColeccion from "@/assets/combo_coleccion.png.asset.json";
 import comboMegaPack from "@/assets/combo_mega_pack.png.asset.json";
+import bonusDiario from "@/assets/bono_diario_creativo.webp.asset.json";
+import bonusMarionetas from "@/assets/bono_marionetas.png.asset.json";
+import bonusRecorta from "@/assets/bono_recorta_crea_juega.png.asset.json";
 
 export const PRODUCT_NAME = "Mi Mundo Mágico para Colorear";
 export const REGULAR_PRICE = "14.90";
@@ -42,9 +45,9 @@ export const COMBO_IMAGES = [
 
 /** Bonos: la sección solo aparece si al menos uno tiene approved: true. */
 export const BONUS_FILES = [
-  { title: "Diario Creativo de Dibujo y Trazos", approved: true },
-  { title: "Recortables y Marionetas de Dedo", approved: true },
-  { title: "¡Recorta, Crea y Juega!", approved: true },
+  { title: "Diario Creativo de Dibujo y Trazos", approved: true, image: bonusDiario.url },
+  { title: "Recortables y Marionetas de Dedo", approved: true, image: bonusMarionetas.url },
+  { title: "¡Recorta, Crea y Juega!", approved: true, image: bonusRecorta.url },
 ];
 
 /** Respuesta de "¿Puedo imprimirlos?" — completa tras verificar los PDF. */

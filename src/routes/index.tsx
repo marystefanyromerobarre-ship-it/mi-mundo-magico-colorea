@@ -269,9 +269,10 @@ function Bonuses() {
       <SectionTitle kicker="Regalos">¡Y además, recibe estos regalos!</SectionTitle>
       <div className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-3">
         {approvedBonuses.map((b, i) => (
-          <div key={b.title} className="rounded-3xl border-2 border-dashed border-primary bg-card p-6 text-center shadow-soft">
+          <div key={b.title} className="rounded-3xl border-2 border-dashed border-primary bg-card p-4 text-center shadow-soft sm:p-5">
             <span className="text-xs font-extrabold uppercase tracking-widest text-primary-deep">Bono {i + 1}</span>
-            <p className="mt-2 font-display text-xl font-bold uppercase">{b.title}</p>
+            <img src={b.image} alt={`Portada de ${b.title}`} width={768} height={1152} loading="lazy" className="mt-3 aspect-[2/3] w-full rounded-lg object-contain" />
+            <p className="mt-4 font-display text-xl font-bold uppercase">{b.title}</p>
           </div>
         ))}
       </div>
