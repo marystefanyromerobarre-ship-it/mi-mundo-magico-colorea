@@ -12,9 +12,7 @@ import coverGansitos from "@/assets/cover_gansitos.jpg.asset.json";
 import coverOtono from "@/assets/cover_otono.jpg.asset.json";
 import coverAjolotes from "@/assets/cover_ajolotes.jpg.asset.json";
 import coverDinosaurios from "@/assets/cover_dinosaurios.jpg.asset.json";
-import comboPequemundos from "@/assets/combo_pequemundos.png.asset.json";
-import comboColeccion from "@/assets/combo_coleccion.png.asset.json";
-import comboMegaPack from "@/assets/combo_mega_pack.png.asset.json";
+import heroMegaPack from "@/assets/hero_mega_pack.webp.asset.json";
 import bonusDiario from "@/assets/bono_diario_creativo.webp.asset.json";
 import bonusMarionetas from "@/assets/bono_marionetas.png.asset.json";
 import bonusRecorta from "@/assets/bono_recorta_crea_juega.png.asset.json";
@@ -36,12 +34,13 @@ export const PRODUCT_COVER_IMAGES: Record<string, string> = {
 /** Páginas interiores reales para la galería. Vacío = solo se muestran portadas. */
 export const INTERIOR_IMAGES: { src: string; alt: string }[] = [];
 
-/** Imágenes del combo de cinco libros; no representan productos distintos. */
-export const COMBO_IMAGES = [
-  { src: comboMegaPack.url, alt: "Mega Pack Kawaii: cinco libros, 175 ilustraciones y tres bonos exclusivos", title: "Mega Pack Kawaii", width: 768, height: 768 },
-  { src: comboPequemundos.url, alt: "Combo PequeMundos: cinco libros kawaii y 175 ilustraciones", title: "PequeMundos", width: 768, height: 824 },
-  { src: comboColeccion.url, alt: "Colección kawaii con las cinco portadas de los libros para colorear", title: "Colección kawaii", width: 768, height: 824 },
-];
+/** Imagen grande del inicio: el combo completo (5 libros + 3 bonos). */
+export const HERO_IMAGE = {
+  src: heroMegaPack.url,
+  alt: "Mega Pack Kawaii: cinco libros para colorear, 175 ilustraciones y tres bonos exclusivos en PDF descargable",
+  width: 900,
+  height: 900,
+};
 
 /** Bonos: la sección solo aparece si al menos uno tiene approved: true. */
 export const BONUS_FILES = [

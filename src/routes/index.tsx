@@ -3,14 +3,13 @@ import { useEffect, useState } from "react";
 import { Check, Heart, Palette, Sparkles, Star, Users, Globe2, MousePointerClick, ShieldCheck, Mail, BookOpen } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { BOOKS, type Book } from "@/components/landing/books";
 import { BookCover } from "@/components/landing/BookCover";
 import { BuyButton } from "@/components/landing/BuyButton";
 import { Analytics } from "@/components/landing/Analytics";
 import { captureTracking } from "@/lib/checkout";
 import {
-  PRODUCT_NAME, REGULAR_PRICE, LAUNCH_PRICE, CURRENCY, BONUS_FILES, INTERIOR_IMAGES, COMBO_IMAGES, PRINT_ANSWER,
+  PRODUCT_NAME, REGULAR_PRICE, LAUNCH_PRICE, CURRENCY, BONUS_FILES, INTERIOR_IMAGES, HERO_IMAGE, PRINT_ANSWER,
   SELLER_NAME, SELLER_EMAIL, PRIVACY_POLICY_URL, TERMS_URL, REFUND_POLICY_URL,
 } from "@/config/site";
 
@@ -63,7 +62,6 @@ function Index() {
       <Hero />
       <Problem />
       <Books />
-      <Combos />
       <Gallery />
       {approvedBonuses.length > 0 && <Bonuses />}
       <Offer />
@@ -121,37 +119,39 @@ function Hero() {
           </div>
           <div className="mt-6 md:[&>div]:justify-start"><Price big /></div>
           <BuyButton location="hero" className="mt-6 w-full sm:w-auto">¡Quiero mi pack ahora!</BuyButton>
-          <ul className="mt-5 space-y-1.5 text-sm font-semibold">
+          <ul className="mx-auto mt-5 w-fit space-y-1.5 text-left text-sm font-semibold md:mx-0">
             {["Producto digital.", "Descarga después de la compra, según las condiciones de entrega.", "Pago procesado de forma segura por Hotmart."].map((t) => (
-              <li key={t} className="flex items-start justify-center gap-2 md:justify-start"><Check className="mt-0.5 size-4 shrink-0 text-secondary" strokeWidth={4} />{t}</li>
+              <li key={t} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-secondary" strokeWidth={4} />{t}</li>
             ))}
           </ul>
           <p className="mt-2 text-xs text-muted-foreground">No recibirás productos físicos.</p>
         </div>
-        <BookStack />
+        <HeroArt />
       </div>
     </section>
   );
 }
 
-function BookStack() {
-  const pos = ["-rotate-12 left-0 top-10", "-rotate-6 left-[18%] top-2", "rotate-0 left-[36%] top-0 z-10", "rotate-6 left-[54%] top-2", "rotate-12 left-[72%] top-10"];
+function HeroArt() {
   return (
-    <div className="relative mx-auto aspect-[5/4] w-full max-w-lg">
-      <div className="absolute inset-x-6 bottom-2 h-10 rounded-[50%] bg-primary/20 blur-xl" />
-      {BOOKS.map((b, i) => (
-        <div key={b.id} className={`absolute w-[30%] animate-floaty ${pos[i]}`} style={{ animationDelay: `${i * 0.4}s` }}>
-          <BookCover book={b} />
-        </div>
-      ))}
+    <div className="relative mx-auto w-full max-w-lg">
+      <div className="absolute inset-x-10 bottom-1 h-10 rounded-[50%] bg-primary/25 blur-xl" />
+      <img
+        src={HERO_IMAGE.src}
+        alt={HERO_IMAGE.alt}
+        width={HERO_IMAGE.width}
+        height={HERO_IMAGE.height}
+        fetchPriority="high"
+        className="animate-floaty relative w-full rounded-[2rem] object-contain shadow-soft ring-4 ring-card"
+      />
     </div>
   );
 }
 
 function Deco() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <Star className="absolute left-[6%] top-[12%] size-8 fill-accent text-accent animate-floaty" />
+    <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block">
+      <Star className="absolute left-[2%] top-[34%] size-8 fill-accent text-accent animate-floaty" />
       <Heart className="absolute right-[8%] top-[8%] size-7 fill-primary text-primary animate-floaty" style={{ animationDelay: "1s" }} />
       <Star className="absolute bottom-[10%] right-[4%] size-6 fill-violet text-violet animate-floaty" style={{ animationDelay: "2s" }} />
       <Heart className="absolute bottom-[18%] left-[3%] size-5 fill-sky text-sky animate-floaty" style={{ animationDelay: "1.5s" }} />
@@ -199,38 +199,6 @@ function Books() {
           </article>
         ))}
       </div>
-    </section>
-  );
-}
-
-function Combos() {
-  const [selected, setSelected] = useState<(typeof COMBO_IMAGES)[number] | null>(null);
-  return (
-    <section className="px-4 py-16 sm:py-20" aria-labelledby="combos-title">
-      <div className="mx-auto mb-10 max-w-3xl text-center">
-        <h2 id="combos-title" className="font-display text-3xl font-bold uppercase leading-tight sm:text-4xl md:text-5xl">¡Tu combo kawaii completo!</h2>
-        <p className="mt-4 text-lg text-muted-foreground">Los cinco libros juntos: 175 ilustraciones y tres bonos incluidos en una sola colección digital.</p>
-      </div>
-      <div className="mx-auto grid max-w-6xl items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {COMBO_IMAGES.map((combo) => (
-          <figure key={combo.src} className="min-w-0">
-            <Button variant="ghost" className="h-auto w-full overflow-hidden rounded-lg p-0 shadow-soft transition-transform hover:scale-[1.01]" onClick={() => setSelected(combo)} aria-label={`Ampliar combo ${combo.title}`}>
-              <img src={combo.src} alt={combo.alt} width={combo.width} height={combo.height} loading="lazy" className="block h-auto w-full object-contain" />
-            </Button>
-            <figcaption className="mt-4 text-center font-display text-xl font-bold">{combo.title}</figcaption>
-          </figure>
-        ))}
-      </div>
-      <div className="mx-auto mt-8 max-w-xl text-center">
-        <Price />
-        <BuyButton location="combos" className="mt-6 w-full sm:w-auto">¡Quiero el combo completo!</BuyButton>
-      </div>
-      <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}>
-        <DialogContent className="max-h-[90dvh] max-w-2xl overflow-y-auto rounded-lg">
-          <DialogTitle className="font-display">{selected?.title}</DialogTitle>
-          {selected && <img src={selected.src} alt={selected.alt} width={selected.width} height={selected.height} className="mx-auto max-h-[72dvh] w-full object-contain" />}
-        </DialogContent>
-      </Dialog>
     </section>
   );
 }
