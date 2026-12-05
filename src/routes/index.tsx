@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Check, Heart, Palette, Sparkles, Star, Users, Globe2, MousePointerClick, ShieldCheck, Mail, BookOpen } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { BOOKS, type Book } from "@/components/landing/books";
+import { Button } from "@/components/ui/button";
+import { BOOKS } from "@/components/landing/books";
 import { BookCover } from "@/components/landing/BookCover";
 import { BuyButton } from "@/components/landing/BuyButton";
 import { Analytics } from "@/components/landing/Analytics";
@@ -25,6 +26,8 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "product" },
+      { property: "og:image", content: HERO_IMAGE.src },
+      { name: "twitter:image", content: HERO_IMAGE.src },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
       { name: "twitter:card", content: "summary_large_image" },
@@ -62,7 +65,7 @@ function Index() {
       <Hero />
       <Problem />
       <Books />
-      <Gallery />
+      {INTERIOR_IMAGES.length > 0 && <Gallery />}
       {approvedBonuses.length > 0 && <Bonuses />}
       <Offer />
       <HowItWorks />
@@ -204,27 +207,21 @@ function Books() {
 }
 
 function Gallery() {
-  const [open, setOpen] = useState<null | { book?: Book; img?: { src: string; alt: string } }>(null);
+  const [open, setOpen] = useState<null | { src: string; alt: string }>(null);
   return (
     <section className="px-4 py-20">
       <SectionTitle>¡Mira todo lo que viene en tu pack!</SectionTitle>
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
-        {BOOKS.map((b) => (
-          <button key={b.id} onClick={() => setOpen({ book: b })} className="rounded-xl transition-transform hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring" aria-label={`Ampliar ${b.title}`}>
-            <BookCover book={b} />
-          </button>
-        ))}
         {INTERIOR_IMAGES.map((img) => (
-          <button key={img.src} onClick={() => setOpen({ img })} className="rounded-xl transition-transform hover:scale-105" aria-label={`Ampliar ${img.alt}`}>
+          <Button variant="ghost" key={img.src} onClick={() => setOpen(img)} className="h-auto rounded-xl p-0 transition-transform hover:scale-105" aria-label={`Ampliar ${img.alt}`}>
             <img src={img.src} alt={img.alt} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover shadow-soft" />
-          </button>
+          </Button>
         ))}
       </div>
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-w-md rounded-3xl">
-          <DialogTitle className="font-display">{open?.book?.title ?? open?.img?.alt}</DialogTitle>
-          {open?.book && <BookCover book={open.book} />}
-          {open?.img && <img src={open.img.src} alt={open.img.alt} className="w-full rounded-xl" />}
+          <DialogTitle className="font-display">{open?.alt}</DialogTitle>
+          {open && <img src={open.src} alt={open.alt} className="w-full rounded-xl" />}
         </DialogContent>
       </Dialog>
     </section>

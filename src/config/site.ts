@@ -31,7 +31,7 @@ export const PRODUCT_COVER_IMAGES: Record<string, string> = {
   ajolotes: coverAjolotes.url,
   dinosaurios: coverDinosaurios.url,
 };
-/** Páginas interiores reales para la galería. Vacío = solo se muestran portadas. */
+/** Páginas interiores reales para la galería. Vacío = se oculta la galería para no repetir portadas. */
 export const INTERIOR_IMAGES: { src: string; alt: string }[] = [];
 
 /** Imagen grande del inicio: el combo completo (5 libros + 3 bonos). */
