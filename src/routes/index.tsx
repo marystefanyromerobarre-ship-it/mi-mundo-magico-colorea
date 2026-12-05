@@ -3,13 +3,14 @@ import { useEffect, useState } from "react";
 import { Check, Heart, Palette, Sparkles, Star, Users, Globe2, MousePointerClick, ShieldCheck, Mail, BookOpen } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { BOOKS, type Book } from "@/components/landing/books";
 import { BookCover } from "@/components/landing/BookCover";
 import { BuyButton } from "@/components/landing/BuyButton";
 import { Analytics } from "@/components/landing/Analytics";
 import { captureTracking } from "@/lib/checkout";
 import {
-  PRODUCT_NAME, REGULAR_PRICE, LAUNCH_PRICE, CURRENCY, BONUS_FILES, INTERIOR_IMAGES, PRINT_ANSWER,
+  PRODUCT_NAME, REGULAR_PRICE, LAUNCH_PRICE, CURRENCY, BONUS_FILES, INTERIOR_IMAGES, COMBO_IMAGES, PRINT_ANSWER,
   SELLER_NAME, SELLER_EMAIL, PRIVACY_POLICY_URL, TERMS_URL, REFUND_POLICY_URL,
 } from "@/config/site";
 
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "product" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [
       {
@@ -61,6 +63,7 @@ function Index() {
       <Hero />
       <Problem />
       <Books />
+      <Combos />
       <Gallery />
       {approvedBonuses.length > 0 && <Bonuses />}
       <Offer />
@@ -200,6 +203,38 @@ function Books() {
   );
 }
 
+function Combos() {
+  const [selected, setSelected] = useState<(typeof COMBO_IMAGES)[number] | null>(null);
+  return (
+    <section className="px-4 py-16 sm:py-20" aria-labelledby="combos-title">
+      <div className="mx-auto mb-10 max-w-3xl text-center">
+        <h2 id="combos-title" className="font-display text-3xl font-bold uppercase leading-tight sm:text-4xl md:text-5xl">¡Tu combo kawaii completo!</h2>
+        <p className="mt-4 text-lg text-muted-foreground">Los cinco libros juntos: 175 ilustraciones y tres bonos incluidos en una sola colección digital.</p>
+      </div>
+      <div className="mx-auto grid max-w-6xl items-start gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {COMBO_IMAGES.map((combo) => (
+          <figure key={combo.src} className="min-w-0">
+            <Button variant="ghost" className="h-auto w-full overflow-hidden rounded-lg p-0 shadow-soft transition-transform hover:scale-[1.01]" onClick={() => setSelected(combo)} aria-label={`Ampliar combo ${combo.title}`}>
+              <img src={combo.src} alt={combo.alt} width={combo.width} height={combo.height} loading="lazy" className="block h-auto w-full object-contain" />
+            </Button>
+            <figcaption className="mt-4 text-center font-display text-xl font-bold">{combo.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="mx-auto mt-8 max-w-xl text-center">
+        <Price />
+        <BuyButton location="combos" className="mt-6 w-full sm:w-auto">¡Quiero el combo completo!</BuyButton>
+      </div>
+      <Dialog open={selected !== null} onOpenChange={(open) => { if (!open) setSelected(null); }}>
+        <DialogContent className="max-h-[90dvh] max-w-2xl overflow-y-auto rounded-lg">
+          <DialogTitle className="font-display">{selected?.title}</DialogTitle>
+          {selected && <img src={selected.src} alt={selected.alt} width={selected.width} height={selected.height} className="mx-auto max-h-[72dvh] w-full object-contain" />}
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}
+
 function Gallery() {
   const [open, setOpen] = useState<null | { book?: Book; img?: { src: string; alt: string } }>(null);
   return (
@@ -290,7 +325,7 @@ function HowItWorks() {
 
 function Faq() {
   const faqs: [string, string][] = [
-    ["¿Qué incluye el pack?", "Incluye cinco libros digitales con 35 ilustraciones cada uno, para un total de 175 ilustraciones."],
+    ["¿Qué incluye el pack?", `Incluye cinco libros digitales con 35 ilustraciones cada uno, para un total de 175 ilustraciones.${approvedBonuses.length ? ` También incluye estos bonos: ${approvedBonuses.map((bonus) => bonus.title).join("; ")}.` : ""}`],
     ["¿Son libros físicos?", "No. Es un producto digital descargable."],
     ["¿Cómo recibo los libros?", "Después de completar la compra, recibirás las instrucciones de acceso según la modalidad de entrega configurada por el vendedor en Hotmart."],
     ...(PRINT_ANSWER ? [["¿Puedo imprimirlos?", PRINT_ANSWER] as [string, string]] : []),
