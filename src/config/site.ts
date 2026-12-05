@@ -17,7 +17,7 @@ export const PRODUCT_NAME = "Mi Mundo Mágico para Colorear";
 export const REGULAR_PRICE = "14.90";
 export const LAUNCH_PRICE = "9.90";
 export const CURRENCY = "USD";
-export const HOTMART_CHECKOUT_URL = "https://checkout.hotmart.com/REEMPLAZAR_CON_ENLACE_REAL";
+export const HOTMART_CHECKOUT_URL = "https://pay.hotmart.com/Q108805769H";
 
 /** URLs de portadas reales (deja "" para mostrar la portada provisional dibujada). */
 export const PRODUCT_COVER_IMAGES: Record<string, string> = {
