@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Check, Heart, Palette, Sparkles, Star, Users, Globe2, MousePointerClick, ShieldCheck, Mail, BookOpen } from "lucide-react";
+import { Check, Palette, Sparkles, Users, Globe2, MousePointerClick, ShieldCheck, Mail, BookOpen, Pencil, ArrowDown } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -61,7 +61,17 @@ function Index() {
   }, []);
 
   return (
-    <div className="overflow-x-hidden font-sans text-foreground">
+    <div className="album-page overflow-x-hidden font-sans text-foreground">
+      <header className="paper-cut bg-card px-4 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+          <a href="#inicio" className="flex items-center gap-2 font-display text-base font-semibold"><Palette className="size-6 text-primary-deep" /><span>Mi Mundo Mágico</span></a>
+          <nav className="flex items-center gap-2 sm:gap-5" aria-label="Navegación principal">
+            <Button asChild variant="ghost" className="hidden sm:inline-flex"><a href="#libros">Los libros</a></Button>
+            <Button asChild variant="ghost"><a href="#bonos">Los bonos</a></Button>
+            <Button asChild variant="outline" className="hidden sm:inline-flex"><a href="#oferta">Ver el pack <ArrowDown className="size-4" /></a></Button>
+          </nav>
+        </div>
+      </header>
       <Hero />
       <Problem />
       <Books />
@@ -83,8 +93,8 @@ function Index() {
 function SectionTitle({ children, kicker }: { children: React.ReactNode; kicker?: string }) {
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center">
-      {kicker && <span className="mb-3 inline-block rounded-full bg-accent px-4 py-1 text-xs font-extrabold uppercase tracking-widest">{kicker}</span>}
-      <h2 className="font-display text-3xl font-bold uppercase leading-tight text-balance sm:text-4xl md:text-5xl">{children}</h2>
+      {kicker && <span className="mb-3 inline-block paper-label -rotate-2 bg-accent px-4 py-1 text-xs font-extrabold uppercase">{kicker}</span>}
+      <h2 className="font-display text-3xl font-semibold leading-tight text-balance sm:text-4xl md:text-5xl">{children}</h2>
     </div>
   );
 }
@@ -102,64 +112,30 @@ function Price({ big }: { big?: boolean }) {
 
 function Hero() {
   return (
-    <section className="bg-dots relative bg-linear-to-b from-muted to-background px-4 pb-16 pt-10 md:pt-16">
-      <Deco />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
-        <div className="text-center md:text-left">
-          <span className="inline-flex items-center gap-1 rounded-full bg-card px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-primary-deep shadow-soft">
-            <Sparkles className="size-4" /> ¡Una colección llena de magia!
-          </span>
-          <h1 className="mt-5 font-display text-4xl font-bold uppercase leading-[1.05] sm:text-5xl lg:text-6xl">
-            ¡5 mundos <span className="text-primary">mágicos</span> para colorear!
-          </h1>
-          <p className="mt-4 text-lg text-muted-foreground sm:text-xl">
-            Descubre 175 ilustraciones adorables que despertarán la imaginación y creatividad de los pequeños artistas.
-          </p>
-          <div className="mt-5 inline-flex flex-wrap justify-center gap-2 font-display text-lg font-bold">
-            <span className="rounded-2xl bg-secondary px-4 py-2">5 LIBROS</span>
-            <span className="self-center text-2xl text-primary">+</span>
-            <span className="rounded-2xl bg-accent px-4 py-2">175 ILUSTRACIONES</span>
-          </div>
-          <div className="mt-6 md:[&>div]:justify-start"><Price big /></div>
-          <BuyButton location="hero" className="mt-6 w-full sm:w-auto">¡Quiero mi pack ahora!</BuyButton>
-          <ul className="mx-auto mt-5 w-fit space-y-1.5 text-left text-sm font-semibold md:mx-0">
-            {["Producto digital.", "Descarga después de la compra, según las condiciones de entrega.", "Pago procesado de forma segura por Hotmart."].map((t) => (
-              <li key={t} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0 text-secondary" strokeWidth={4} />{t}</li>
-            ))}
-          </ul>
-          <p className="mt-2 text-xs text-muted-foreground">No recibirás productos físicos.</p>
-        </div>
+    <section id="inicio" className="album-hero notebook-paper paper-cut relative px-4 pb-8 pt-7 md:py-6">
+      <div className="relative mx-auto max-w-6xl">
         <HeroArt />
+        <div className="album-hero-copy relative max-w-xl text-center md:max-w-[52%] md:pr-8 md:text-left">
+          <span className="paper-label inline-flex -rotate-2 items-center gap-2 bg-accent px-3 py-1.5 text-xs font-extrabold uppercase"><Pencil className="size-4" /> Para pequeños grandes artistas</span>
+          <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Mi Mundo Mágico<br /><span className="album-underline text-primary-deep">para Colorear</span></h1>
+          <p className="mx-auto mt-5 max-w-md text-base text-muted-foreground md:mx-0 sm:text-lg">Cinco mundos adorables. Un montón de colores por descubrir. Y toda la imaginación de tus pequeños.</p>
+          <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-extrabold md:justify-start">
+            <span className="flex items-center gap-1.5"><BookOpen className="size-4 text-primary-deep" />5 libros</span>
+            <span className="flex items-center gap-1.5"><Palette className="size-4 text-primary-deep" />175 ilustraciones</span>
+            <span className="flex items-center gap-1.5"><Sparkles className="size-4 text-primary-deep" />3 bonos</span>
+          </div>
+          <div className="mt-6 md:[&>div]:justify-start"><Price /></div>
+          <BuyButton location="hero" className="mt-5 w-full sm:w-auto">¡Quiero mi pack ahora!</BuyButton>
+          <p className="mt-4 flex items-center justify-center gap-1.5 text-xs font-semibold text-muted-foreground md:justify-start"><ShieldCheck className="size-4" /> Pago seguro con Hotmart · Producto digital</p>
+          <p className="mt-1 text-xs text-muted-foreground">No recibirás productos físicos.</p>
+        </div>
       </div>
     </section>
   );
 }
 
 function HeroArt() {
-  return (
-    <div className="relative mx-auto w-full max-w-lg">
-      <div className="absolute inset-x-10 bottom-1 h-10 rounded-[50%] bg-primary/25 blur-xl" />
-      <img
-        src={HERO_IMAGE.src}
-        alt={HERO_IMAGE.alt}
-        width={HERO_IMAGE.width}
-        height={HERO_IMAGE.height}
-        fetchPriority="high"
-        className="animate-floaty relative w-full rounded-[2rem] object-contain shadow-soft ring-4 ring-card"
-      />
-    </div>
-  );
-}
-
-function Deco() {
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block">
-      <Star className="absolute left-[2%] top-[34%] size-8 fill-accent text-accent animate-floaty" />
-      <Heart className="absolute right-[8%] top-[8%] size-7 fill-primary text-primary animate-floaty" style={{ animationDelay: "1s" }} />
-      <Star className="absolute bottom-[10%] right-[4%] size-6 fill-violet text-violet animate-floaty" style={{ animationDelay: "2s" }} />
-      <Heart className="absolute bottom-[18%] left-[3%] size-5 fill-sky text-sky animate-floaty" style={{ animationDelay: "1.5s" }} />
-    </div>
-  );
+  return <img src={HERO_IMAGE.src} alt={HERO_IMAGE.alt} width={HERO_IMAGE.width} height={HERO_IMAGE.height} fetchPriority="high" className="album-hero-image" />;
 }
 
 function Problem() {
@@ -169,17 +145,17 @@ function Problem() {
     { icon: Globe2, t: "Variedad de mundos para descubrir", c: "bg-accent/40 text-foreground" },
   ];
   return (
-    <section className="px-4 py-20">
-      <SectionTitle>¿Buscas una actividad divertida y creativa para los pequeños?</SectionTitle>
-      <div className="mx-auto max-w-2xl space-y-4 text-center text-lg text-muted-foreground">
+    <section className="paper-cut px-4 py-8 md:py-8">
+      <SectionTitle kicker="Un ratito para crear">Pequeños trazos, grandes momentos</SectionTitle>
+      <div className="mx-auto max-w-2xl space-y-3 text-center text-base text-muted-foreground">
         <p>A veces encontrar actividades entretenidas, variadas y creativas para los niños puede ser todo un desafío.</p>
         <p>Por eso reunimos cinco colecciones llenas de personajes adorables, escenarios mágicos y dibujos para colorear.</p>
         <p className="font-bold text-foreground">Una manera de convertir un momento cotidiano en una experiencia llena de imaginación.</p>
       </div>
       <div className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-3">
         {items.map(({ icon: I, t, c }) => (
-          <div key={t} className="rounded-3xl bg-card p-6 text-center shadow-soft transition-transform hover:-translate-y-1">
-            <div className={`mx-auto mb-4 grid size-16 place-items-center rounded-2xl ${c}`}><I className="size-8" /></div>
+          <div key={t} className="border-t-2 border-dashed border-border p-5 text-center">
+            <div className={`mx-auto mb-4 grid size-12 -rotate-6 place-items-center rounded-lg ${c}`}><I className="size-8" /></div>
             <p className="font-display text-lg font-bold">{t}</p>
           </div>
         ))}
@@ -190,13 +166,13 @@ function Problem() {
 
 function Books() {
   return (
-    <section className="bg-muted px-4 py-20">
-      <SectionTitle kicker="El pack">¡Cinco colecciones en un solo pack!</SectionTitle>
-      <div className="mx-auto -mx-4 flex max-w-6xl snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-4 md:mx-auto md:grid md:grid-cols-5 md:overflow-visible">
+    <section id="libros" className="album-books notebook-paper paper-cut px-4 py-16">
+      <SectionTitle kicker="Dentro de tu álbum">¡Cinco colecciones en un solo pack!</SectionTitle>
+      <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-10 pt-3 sm:grid-cols-3 lg:grid-cols-5">
         {BOOKS.map((b) => (
-          <article key={b.id} className="w-[70%] shrink-0 snap-center rounded-3xl bg-card p-4 shadow-soft transition-transform hover:-translate-y-1 hover:rotate-1 sm:w-[45%] md:w-auto">
-            <BookCover book={b} />
-            <h3 className="mt-4 font-display text-lg font-bold uppercase leading-tight">{b.title}</h3>
+          <article key={b.id} className="taped-photo rounded-sm p-3 transition-transform hover:-translate-y-1">
+            <BookCover book={b} className="rounded-sm shadow-none" />
+            <h3 className="mt-3 font-display text-base font-semibold leading-tight">{b.title}</h3>
             <p className="mt-1 text-sm font-extrabold text-primary-deep">35 ilustraciones</p>
             <p className="mt-2 text-sm text-muted-foreground">{b.desc}</p>
           </article>
@@ -230,14 +206,14 @@ function Gallery() {
 
 function Bonuses() {
   return (
-    <section className="bg-linear-to-b from-background to-muted px-4 py-20">
+    <section id="bonos" className="paper-cut px-4 py-16">
       <SectionTitle kicker="Regalos">¡Y además, recibe estos regalos!</SectionTitle>
       <div className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-3">
         {approvedBonuses.map((b, i) => (
-          <div key={b.title} className="rounded-3xl border-2 border-dashed border-primary bg-card p-4 text-center shadow-soft sm:p-5">
+          <div key={b.title} className="taped-photo rounded-sm p-4 text-center sm:p-5">
             <span className="text-xs font-extrabold uppercase tracking-widest text-primary-deep">Bono {i + 1}</span>
             <img src={b.image} alt={`Portada de ${b.title}`} width={768} height={1152} loading="lazy" className="mt-3 aspect-[2/3] w-full rounded-lg object-contain" />
-            <p className="mt-4 font-display text-xl font-bold uppercase">{b.title}</p>
+            <p className="mt-4 font-display text-lg font-semibold">{b.title}</p>
           </div>
         ))}
       </div>
@@ -247,19 +223,23 @@ function Bonuses() {
 
 function Offer() {
   return (
-    <section className="px-4 py-20">
-      <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[2.5rem] bg-card p-8 text-center shadow-soft ring-4 ring-primary sm:p-12">
-        <Deco />
-        <h2 className="relative font-display text-3xl font-bold uppercase leading-tight sm:text-5xl">¡Lleva los 5 libros por un precio especial!</h2>
-        <ul className="relative mx-auto mt-8 max-w-sm space-y-3 text-left text-lg font-bold">
-          {["5 libros digitales", "175 ilustraciones", ...approvedBonuses.map((b) => `Bono: ${b.title}`)].map((t) => (
-            <li key={t} className="flex items-center gap-3"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-secondary"><Check className="size-4" strokeWidth={4} /></span>{t}</li>
-          ))}
-        </ul>
-        <p className="relative mt-6 text-muted-foreground">Cinco mundos diferentes para imaginar, colorear y disfrutar. Todo en una sola colección digital.</p>
-        <div className="relative mt-6"><Price big /></div>
-        <BuyButton location="offer" className="relative mt-8 w-full sm:w-auto">Sí, quiero los 5 libros</BuyButton>
-        <p className="relative mt-4 flex items-center justify-center gap-1 text-sm text-muted-foreground"><ShieldCheck className="size-4" /> Pago seguro procesado por Hotmart</p>
+    <section id="oferta" className="notebook-paper paper-cut px-4 py-16">
+      <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-center">
+        <div>
+          <span className="paper-label inline-block -rotate-2 bg-secondary px-3 py-1 text-xs font-extrabold uppercase">Tu colección completa</span>
+          <h2 className="mt-5 font-display text-3xl font-semibold leading-tight sm:text-4xl">Cinco libros.<br />Tres regalos.<br /><span className="text-primary-deep">Muchísima imaginación.</span></h2>
+          <ul className="mt-6 space-y-3 text-sm font-bold">
+            {["5 libros digitales", "175 ilustraciones", ...approvedBonuses.map((b) => `Bono: ${b.title}`)].map((t) => (
+              <li key={t} className="flex items-start gap-2"><Check className="size-5 shrink-0 text-primary-deep" />{t}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="border-t-2 border-dashed border-border pt-8 text-center md:border-l-2 md:border-t-0 md:pl-8 md:pt-0">
+          <p className="mb-5 font-display text-xl font-semibold">¡Todo en un solo pack!</p>
+          <Price big />
+          <BuyButton location="offer" className="mt-7 w-full sm:w-auto">Sí, quiero los 5 libros</BuyButton>
+          <p className="mt-4 flex items-center justify-center gap-1 text-xs text-muted-foreground"><ShieldCheck className="size-4" /> Pago seguro procesado por Hotmart</p>
+        </div>
       </div>
     </section>
   );
@@ -274,12 +254,12 @@ function HowItWorks() {
   ];
   const colors = ["bg-primary", "bg-secondary", "bg-accent", "bg-violet"];
   return (
-    <section className="bg-muted px-4 py-20">
+    <section className="paper-cut bg-card px-4 py-16">
       <SectionTitle>¡Recibir tu pack es muy fácil!</SectionTitle>
       <ol className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map(({ i: I, t }, n) => (
-          <li key={t} className="rounded-3xl bg-card p-6 shadow-soft">
-            <div className={`mb-4 grid size-12 place-items-center rounded-full font-display text-xl font-bold ${colors[n]}`}>{n + 1}</div>
+          <li key={t} className="border-t-2 border-dashed border-border p-5">
+            <div className={`mb-4 grid size-12 place-items-center rounded-lg font-display text-xl font-bold ${colors[n]}`}>{n + 1}</div>
             <I className="mb-2 size-6 text-primary-deep" />
             <p className="font-semibold">{t}</p>
           </li>
@@ -304,8 +284,8 @@ function Faq() {
       <SectionTitle>Preguntas frecuentes</SectionTitle>
       <Accordion type="single" collapsible className="mx-auto max-w-2xl space-y-3">
         {faqs.map(([q, a]) => (
-          <AccordionItem key={q} value={q} className="rounded-2xl border-0 bg-card px-5 shadow-soft">
-            <AccordionTrigger className="font-display text-base font-bold uppercase hover:no-underline sm:text-lg">{q}</AccordionTrigger>
+          <AccordionItem key={q} value={q} className="border-b border-border bg-transparent px-2">
+            <AccordionTrigger className="font-display text-base font-semibold hover:no-underline sm:text-lg">{q}</AccordionTrigger>
             <AccordionContent className="text-base text-muted-foreground">{a}</AccordionContent>
           </AccordionItem>
         ))}
@@ -316,14 +296,14 @@ function Faq() {
 
 function FinalCta() {
   return (
-    <section className="relative overflow-hidden bg-linear-to-br from-primary via-violet to-sky px-4 py-20 text-center text-primary-foreground">
-      <Deco />
+    <section className="paper-cut relative overflow-hidden bg-secondary/20 px-4 py-16 text-center text-foreground">
+      
       <div className="relative mx-auto max-w-3xl">
         <h2 className="font-display text-3xl font-bold uppercase leading-tight sm:text-5xl">¡El próximo dibujo favorito está esperando sus colores!</h2>
         <p className="mx-auto mt-5 max-w-xl text-lg opacity-95">Regala momentos de imaginación, creatividad y diversión con cinco colecciones que los pequeños querrán descubrir.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3 font-display text-xl font-bold">
           {["5 LIBROS", "175 ILUSTRACIONES", `$${LAUNCH_PRICE} ${CURRENCY}`].map((t) => (
-            <span key={t} className="rounded-2xl bg-card px-5 py-2 text-foreground">{t}</span>
+            <span key={t} className="paper-label -rotate-2 bg-card px-5 py-2 text-foreground">{t}</span>
           ))}
         </div>
         <BuyButton location="final" className="mt-8 w-full bg-accent text-accent-foreground sm:w-auto">¡Quiero mi mundo mágico!</BuyButton>
@@ -339,7 +319,7 @@ function Footer() {
     ["Política de reembolso", REFUND_POLICY_URL],
   ].filter(([, u]) => u);
   return (
-    <footer className="bg-foreground px-4 pb-28 pt-12 text-center text-sm text-background md:pb-12">
+    <footer className="bg-card px-4 pb-28 pt-10 text-center text-sm text-muted-foreground md:pb-12">
       <p className="font-display text-xl font-bold">{PRODUCT_NAME}</p>
       <p className="mt-2 opacity-80">Producto 100% digital. No se envían productos físicos.</p>
       {links.length > 0 && (

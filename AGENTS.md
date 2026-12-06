@@ -33,3 +33,4 @@ use the editor.
 - All editable business values (prices, Hotmart URL, covers, bonuses, legal links, analytics IDs) live in src/config/site.ts; why: one place for the owner to edit.
 - Every buy button uses BuyButton -> goToCheckout in src/lib/checkout.ts; why: keeps tracking params and affiliate hotlinks (?checkout=) intact.
 - Analytics scripts load only after cookie consent and only when an ID is set; why: privacy compliance.
+- Scope scrapbook presentation styles to the album page and define paper, tape, and ink effects in src/styles.css; why: keeps decorative styling reusable without changing shared controls.
