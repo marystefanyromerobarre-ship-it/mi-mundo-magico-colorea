@@ -61,8 +61,8 @@ function Index() {
   }, []);
 
   return (
-    <div className="album-page overflow-x-hidden font-sans text-foreground">
-      <header className="paper-cut bg-card px-4 py-4">
+    <div className="festival-page overflow-x-hidden font-sans text-foreground">
+      <header className="festival-header bg-card px-4 py-4">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
           <a href="#inicio" className="flex items-center gap-2 font-display text-base font-semibold"><Palette className="size-6 text-primary-deep" /><span>Mi Mundo Mágico</span></a>
           <nav className="flex items-center gap-2 sm:gap-5" aria-label="Navegación principal">
@@ -93,8 +93,8 @@ function Index() {
 function SectionTitle({ children, kicker }: { children: React.ReactNode; kicker?: string }) {
   return (
     <div className="mx-auto mb-10 max-w-3xl text-center">
-      {kicker && <span className="mb-3 inline-block paper-label -rotate-2 bg-accent px-4 py-1 text-xs font-extrabold uppercase">{kicker}</span>}
-      <h2 className="font-display text-3xl font-semibold leading-tight text-balance sm:text-4xl md:text-5xl">{children}</h2>
+      {kicker && <span className="mb-3 inline-block festival-label bg-accent px-4 py-1 text-xs font-extrabold uppercase">{kicker}</span>}
+      <h2 className="font-display text-3xl font-bold leading-tight text-balance sm:text-4xl md:text-5xl">{children}</h2>
     </div>
   );
 }
@@ -112,12 +112,13 @@ function Price({ big }: { big?: boolean }) {
 
 function Hero() {
   return (
-    <section id="inicio" className="album-hero notebook-paper paper-cut relative px-4 pb-8 pt-7 md:py-6">
+    <section id="inicio" className="festival-hero festival-band festival-divider relative px-4 pb-8 pt-7 md:py-6">
       <div className="relative mx-auto max-w-6xl">
         <HeroArt />
-        <div className="album-hero-copy relative max-w-xl text-center md:max-w-[52%] md:pr-8 md:text-left">
-          <span className="paper-label inline-flex -rotate-2 items-center gap-2 bg-accent px-3 py-1.5 text-xs font-extrabold uppercase"><Pencil className="size-4" /> Para pequeños grandes artistas</span>
-          <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Mi Mundo Mágico<br /><span className="album-underline text-primary-deep">para Colorear</span></h1>
+        <div className="festival-pencils" aria-hidden="true"><i /><i /><i /><i /></div>
+        <div className="festival-hero-copy relative max-w-xl text-center md:max-w-[52%] md:pr-8 md:text-left">
+          <span className="festival-label inline-flex items-center gap-2 bg-accent px-3 py-1.5 text-xs font-extrabold uppercase"><Pencil className="size-4" /> Para pequeños grandes artistas</span>
+          <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Mi Mundo Mágico<br /><span className="festival-underline text-primary-deep">para Colorear</span></h1>
           <p className="mx-auto mt-5 max-w-md text-base text-muted-foreground md:mx-0 sm:text-lg">Cinco mundos adorables. Un montón de colores por descubrir. Y toda la imaginación de tus pequeños.</p>
           <div className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-extrabold md:justify-start">
             <span className="flex items-center gap-1.5"><BookOpen className="size-4 text-primary-deep" />5 libros</span>
@@ -135,7 +136,7 @@ function Hero() {
 }
 
 function HeroArt() {
-  return <img src={HERO_IMAGE.src} alt={HERO_IMAGE.alt} width={HERO_IMAGE.width} height={HERO_IMAGE.height} fetchPriority="high" className="album-hero-image" />;
+  return <img src={HERO_IMAGE.src} alt={HERO_IMAGE.alt} width={HERO_IMAGE.width} height={HERO_IMAGE.height} fetchPriority="high" className="festival-hero-image" />;
 }
 
 function Problem() {
@@ -145,7 +146,7 @@ function Problem() {
     { icon: Globe2, t: "Variedad de mundos para descubrir", c: "bg-accent/40 text-foreground" },
   ];
   return (
-    <section className="paper-cut px-4 py-8 md:py-8">
+    <section className="festival-divider bg-secondary/20 px-4 py-8 md:py-8">
       <SectionTitle kicker="Un ratito para crear">Pequeños trazos, grandes momentos</SectionTitle>
       <div className="mx-auto max-w-2xl space-y-3 text-center text-base text-muted-foreground">
         <p>A veces encontrar actividades entretenidas, variadas y creativas para los niños puede ser todo un desafío.</p>
@@ -154,8 +155,8 @@ function Problem() {
       </div>
       <div className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-3">
         {items.map(({ icon: I, t, c }) => (
-          <div key={t} className="border-t-2 border-dashed border-border p-5 text-center">
-            <div className={`mx-auto mb-4 grid size-12 -rotate-6 place-items-center rounded-lg ${c}`}><I className="size-8" /></div>
+          <div key={t} className="p-5 text-center">
+            <div className={`mx-auto mb-4 grid size-12 place-items-center rounded-lg ${c}`}><I className="size-8" /></div>
             <p className="font-display text-lg font-bold">{t}</p>
           </div>
         ))}
@@ -166,11 +167,11 @@ function Problem() {
 
 function Books() {
   return (
-    <section id="libros" className="album-books notebook-paper paper-cut px-4 py-16">
-      <SectionTitle kicker="Dentro de tu álbum">¡Cinco colecciones en un solo pack!</SectionTitle>
+    <section id="libros" className="festival-books festival-divider bg-sky/20 px-4 py-16">
+      <SectionTitle kicker="Cinco mundos para explorar">¡Cinco colecciones en un solo pack!</SectionTitle>
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-10 pt-3 sm:grid-cols-3 lg:grid-cols-5">
         {BOOKS.map((b) => (
-          <article key={b.id} className="taped-photo rounded-sm p-3 transition-transform hover:-translate-y-1">
+          <article key={b.id} className="festival-item rounded-sm p-3 transition-transform hover:-translate-y-1">
             <BookCover book={b} className="rounded-sm shadow-none" />
             <h3 className="mt-3 font-display text-base font-semibold leading-tight">{b.title}</h3>
             <p className="mt-1 text-sm font-extrabold text-primary-deep">35 ilustraciones</p>
@@ -206,12 +207,12 @@ function Gallery() {
 
 function Bonuses() {
   return (
-    <section id="bonos" className="paper-cut px-4 py-16">
+    <section id="bonos" className="festival-divider bg-primary/10 px-4 py-16">
       <SectionTitle kicker="Regalos">¡Y además, recibe estos regalos!</SectionTitle>
       <div className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-3">
         {approvedBonuses.map((b, i) => (
-          <div key={b.title} className="taped-photo rounded-sm p-4 text-center sm:p-5">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-primary-deep">Bono {i + 1}</span>
+          <div key={b.title} className="festival-item rounded-sm p-4 text-center sm:p-5">
+            <span className="text-xs font-extrabold uppercase tracking-normal text-primary-deep">Bono {i + 1}</span>
             <img src={b.image} alt={`Portada de ${b.title}`} width={768} height={1152} loading="lazy" className="mt-3 aspect-[2/3] w-full rounded-lg object-contain" />
             <p className="mt-4 font-display text-lg font-semibold">{b.title}</p>
           </div>
@@ -223,10 +224,10 @@ function Bonuses() {
 
 function Offer() {
   return (
-    <section id="oferta" className="notebook-paper paper-cut px-4 py-16">
+    <section id="oferta" className="festival-divider bg-accent px-4 py-16">
       <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-center">
         <div>
-          <span className="paper-label inline-block -rotate-2 bg-secondary px-3 py-1 text-xs font-extrabold uppercase">Tu colección completa</span>
+          <span className="festival-label inline-block bg-secondary px-3 py-1 text-xs font-extrabold uppercase">Tu colección completa</span>
           <h2 className="mt-5 font-display text-3xl font-semibold leading-tight sm:text-4xl">Cinco libros.<br />Tres regalos.<br /><span className="text-primary-deep">Muchísima imaginación.</span></h2>
           <ul className="mt-6 space-y-3 text-sm font-bold">
             {["5 libros digitales", "175 ilustraciones", ...approvedBonuses.map((b) => `Bono: ${b.title}`)].map((t) => (
@@ -234,7 +235,7 @@ function Offer() {
             ))}
           </ul>
         </div>
-        <div className="border-t-2 border-dashed border-border pt-8 text-center md:border-l-2 md:border-t-0 md:pl-8 md:pt-0">
+        <div className="border-t-2 border-foreground/15 pt-8 text-center md:border-l-2 md:border-t-0 md:pl-8 md:pt-0">
           <p className="mb-5 font-display text-xl font-semibold">¡Todo en un solo pack!</p>
           <Price big />
           <BuyButton location="offer" className="mt-7 w-full sm:w-auto">Sí, quiero los 5 libros</BuyButton>
@@ -254,11 +255,11 @@ function HowItWorks() {
   ];
   const colors = ["bg-primary", "bg-secondary", "bg-accent", "bg-violet"];
   return (
-    <section className="paper-cut bg-card px-4 py-16">
+    <section className="festival-divider bg-card px-4 py-16">
       <SectionTitle>¡Recibir tu pack es muy fácil!</SectionTitle>
       <ol className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map(({ i: I, t }, n) => (
-          <li key={t} className="border-t-2 border-dashed border-border p-5">
+          <li key={t} className="border-t-4 border-secondary p-5">
             <div className={`mb-4 grid size-12 place-items-center rounded-lg font-display text-xl font-bold ${colors[n]}`}>{n + 1}</div>
             <I className="mb-2 size-6 text-primary-deep" />
             <p className="font-semibold">{t}</p>
@@ -296,14 +297,14 @@ function Faq() {
 
 function FinalCta() {
   return (
-    <section className="paper-cut relative overflow-hidden bg-secondary/20 px-4 py-16 text-center text-foreground">
+    <section className="festival-divider relative overflow-hidden bg-secondary px-4 py-16 text-center text-foreground">
       
       <div className="relative mx-auto max-w-3xl">
         <h2 className="font-display text-3xl font-bold uppercase leading-tight sm:text-5xl">¡El próximo dibujo favorito está esperando sus colores!</h2>
         <p className="mx-auto mt-5 max-w-xl text-lg opacity-95">Regala momentos de imaginación, creatividad y diversión con cinco colecciones que los pequeños querrán descubrir.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3 font-display text-xl font-bold">
           {["5 LIBROS", "175 ILUSTRACIONES", `$${LAUNCH_PRICE} ${CURRENCY}`].map((t) => (
-            <span key={t} className="paper-label -rotate-2 bg-card px-5 py-2 text-foreground">{t}</span>
+            <span key={t} className="festival-label bg-card px-5 py-2 text-foreground">{t}</span>
           ))}
         </div>
         <BuyButton location="final" className="mt-8 w-full bg-accent text-accent-foreground sm:w-auto">¡Quiero mi mundo mágico!</BuyButton>
