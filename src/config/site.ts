@@ -54,10 +54,10 @@ export const PRINT_ANSWER = "";
 
 export const SELLER_NAME = "";
 export const SELLER_EMAIL = "";
-export const PRIVACY_POLICY_URL = "";
+export const PRIVACY_POLICY_URL = "/privacidad";
 export const TERMS_URL = "";
 export const REFUND_POLICY_URL = "";
 
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "1648508270359317";
 export const GA4_MEASUREMENT_ID = "";
 export const GTM_CONTAINER_ID = "";

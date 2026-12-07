@@ -1,4 +1,5 @@
-import { HOTMART_CHECKOUT_URL, META_PIXEL_ID, GA4_MEASUREMENT_ID, GTM_CONTAINER_ID } from "@/config/site";
+import { CURRENCY, HOTMART_CHECKOUT_URL, LAUNCH_PRICE, META_PIXEL_ID, GA4_MEASUREMENT_ID, GTM_CONTAINER_ID } from "@/config/site";
+import { readChoice } from "@/lib/consent";
 
 const TRACK_KEYS = /^(utm_|src$|sck$|xcod$|aff|off$|fbclid$|gclid$)/;
 const STORE_KEY = "mmc_tracking";
@@ -41,16 +42,17 @@ type W = Window & { fbq?: (...a: unknown[]) => void; gtag?: (...a: unknown[]) =>
 export function track(event: "ViewContent" | "ClickPurchase" | "InitiateCheckout", data: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
   const w = window as W;
-  if (META_PIXEL_ID && w.fbq) {
+  const advertisingGranted = readChoice("advertising") === "granted";
+  if (META_PIXEL_ID && advertisingGranted && w.fbq) {
     if (event === "InitiateCheckout" || event === "ViewContent") w.fbq("track", event, data);
     else w.fbq("trackCustom", event, data);
   }
-  if (GA4_MEASUREMENT_ID && w.gtag) w.gtag("event", event, data);
-  if (GTM_CONTAINER_ID && w.dataLayer) w.dataLayer.push({ event, ...data });
+  if (GA4_MEASUREMENT_ID && readChoice("analytics") === "granted" && w.gtag) w.gtag("event", event, data);
+  if (GTM_CONTAINER_ID && advertisingGranted && w.dataLayer) w.dataLayer.push({ event, ...data });
 }
 
 export function goToCheckout(location: string) {
   track("ClickPurchase", { location });
-  track("InitiateCheckout", { value: 9.9, currency: "USD" });
+  track("InitiateCheckout", { value: Number(LAUNCH_PRICE), currency: CURRENCY });
   window.location.href = buildCheckoutUrl();
 }

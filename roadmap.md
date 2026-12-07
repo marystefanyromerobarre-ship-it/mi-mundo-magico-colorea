@@ -5,3 +5,7 @@
 - [x] Actualizar los botones con el nuevo enlace de Hotmart y verificar sus parámetros.
 - [x] Crear la versión Álbum creativo conservando imágenes y oferta.
 - [x] Verificar el diseño en computadora y celular y probar la compra.
+- [x] Verificar la versión Festival de colores en computadora y celular.
+- [x] Instalar el píxel de Meta 1648508270359317 con permiso publicitario separado.
+- [x] Añadir privacidad, retirada del consentimiento y pruebas del píxel.
+- [ ] Confirmar la recepción en Events Manager de Meta; requiere acceso a la cuenta de Meta.

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { BOOKS } from "@/components/landing/books";
 import { BookCover } from "@/components/landing/BookCover";
 import { BuyButton } from "@/components/landing/BuyButton";
-import { Analytics } from "@/components/landing/Analytics";
+import { CookieSettingsButton } from "@/components/landing/Analytics";
 import { captureTracking } from "@/lib/checkout";
 import {
   PRODUCT_NAME, REGULAR_PRICE, LAUNCH_PRICE, CURRENCY, BONUS_FILES, INTERIOR_IMAGES, HERO_IMAGE, PRINT_ANSWER,
@@ -85,7 +85,6 @@ function Index() {
       <div className={`fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 p-3 backdrop-blur transition-transform md:hidden ${showFloat ? "translate-y-0" : "translate-y-full"}`}>
         <BuyButton location="floating" className="w-full py-3 text-base">¡Lo quiero por ${LAUNCH_PRICE}!</BuyButton>
       </div>
-      <Analytics />
     </div>
   );
 }
@@ -328,6 +327,7 @@ function Footer() {
           {links.map(([t, u]) => <a key={t} href={u} className="underline-offset-4 hover:underline">{t}</a>)}
         </nav>
       )}
+      <div className="mt-4"><CookieSettingsButton /></div>
       {SELLER_EMAIL && <p className="mt-3 opacity-80">Contacto: <a href={`mailto:${SELLER_EMAIL}`} className="underline">{SELLER_EMAIL}</a></p>}
       <p className="mt-4 opacity-60">© {new Date().getFullYear()} {SELLER_NAME || PRODUCT_NAME}. Todos los derechos reservados.</p>
     </footer>
