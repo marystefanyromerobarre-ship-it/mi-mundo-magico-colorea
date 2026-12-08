@@ -185,19 +185,28 @@ function Books() {
 function Gallery() {
   const [open, setOpen] = useState<null | { src: string; alt: string }>(null);
   return (
-    <section className="px-4 py-20">
-      <SectionTitle>¡Mira todo lo que viene en tu pack!</SectionTitle>
+    <section id="muestras" className="festival-divider bg-card px-4 py-16">
+      <SectionTitle kicker="Muestras">Algunos de los dibujos que encontrarás dentro</SectionTitle>
+      <p className="mx-auto -mt-4 mb-10 max-w-xl text-center text-sm text-muted-foreground">
+        Páginas reales del pack, listas para colorear. Toca una para verla más de cerca.
+      </p>
       <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
         {INTERIOR_IMAGES.map((img) => (
-          <Button variant="ghost" key={img.src} onClick={() => setOpen(img)} className="h-auto rounded-xl p-0 transition-transform hover:scale-105" aria-label={`Ampliar ${img.alt}`}>
-            <img src={img.src} alt={img.alt} loading="lazy" className="aspect-[3/4] w-full rounded-xl object-cover shadow-soft" />
+          <Button
+            variant="ghost"
+            key={img.src}
+            onClick={() => setOpen(img)}
+            className="festival-item h-auto rounded-sm p-2 transition-transform hover:-translate-y-1"
+            aria-label={`Ampliar: ${img.alt}`}
+          >
+            <img src={img.src} alt={img.alt} loading="lazy" className="aspect-[3/4] w-full rounded-sm bg-white object-contain" />
           </Button>
         ))}
       </div>
       <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
         <DialogContent className="max-w-md rounded-3xl">
           <DialogTitle className="font-display">{open?.alt}</DialogTitle>
-          {open && <img src={open.src} alt={open.alt} className="w-full rounded-xl" />}
+          {open && <img src={open.src} alt={open.alt} className="max-h-[70vh] w-full rounded-xl bg-white object-contain" />}
         </DialogContent>
       </Dialog>
     </section>

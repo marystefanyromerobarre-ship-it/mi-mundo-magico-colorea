@@ -16,6 +16,11 @@ import heroMegaPack from "@/assets/hero_mega_pack.webp.asset.json";
 import bonusDiario from "@/assets/bono_diario_creativo.webp.asset.json";
 import bonusMarionetas from "@/assets/bono_marionetas.png.asset.json";
 import bonusRecorta from "@/assets/bono_recorta_crea_juega.png.asset.json";
+import muestraGanso from "@/assets/muestra_ganso.webp.asset.json";
+import muestraErizo from "@/assets/muestra_erizo.webp.asset.json";
+import muestraAjolote from "@/assets/muestra_ajolote.webp.asset.json";
+import muestraDinosaurio from "@/assets/muestra_dinosaurio.webp.asset.json";
+import muestraCapibara from "@/assets/muestra_capibara.webp.asset.json";
 
 export const PRODUCT_NAME = "Mi Mundo Mágico para Colorear";
 export const REGULAR_PRICE = "14.90";
@@ -32,7 +37,13 @@ export const PRODUCT_COVER_IMAGES: Record<string, string> = {
   dinosaurios: coverDinosaurios.url,
 };
 /** Páginas interiores reales para la galería. Vacío = se oculta la galería para no repetir portadas. */
-export const INTERIOR_IMAGES: { src: string; alt: string }[] = [];
+export const INTERIOR_IMAGES: { src: string; alt: string }[] = [
+  { src: muestraCapibara.url, alt: "Capibara abrazando un pez entre flores, dibujo de línea para colorear" },
+  { src: muestraGanso.url, alt: "Ganso cocinero con una bandeja de galletas en forma de corazón, dibujo de línea para colorear" },
+  { src: muestraErizo.url, alt: "Erizo con un suéter y una canasta de hojas en el bosque, dibujo de línea para colorear" },
+  { src: muestraAjolote.url, alt: "Ajolote comiendo un helado en barquillo con forma de pez, dibujo de línea para colorear" },
+  { src: muestraDinosaurio.url, alt: "Dinosaurio redondo tomando un baño con esponja, dibujo de línea para colorear" },
+];
 
 /** Imagen grande del inicio: el combo completo (5 libros + 3 bonos). */
 export const HERO_IMAGE = {
